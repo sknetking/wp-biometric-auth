@@ -1,0 +1,5 @@
+{
+  "name": "demo/wp-biometric-auth",
+  "description": "Demo WebAuthn plugin",
+  "license": "GPL-2.0-or-later"
+}

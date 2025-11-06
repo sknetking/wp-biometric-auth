@@ -1,0 +1,151 @@
+/* General Formatting */
+.sk-wrap {
+    /* Ensures the content container is within the standard WordPress frame */
+    max-width: 1000px;
+}
+
+.sk-wrap hr {
+    /* Separator line style */
+    border: 0;
+    border-top: 1px solid #c3c4c7; /* Light gray line */
+    margin: 20px 0;
+}
+
+.sk-wrap h1, .sk-wrap h2 {
+    /* Use standard WP header fonts */
+    font-weight: 600;
+}
+
+/* Shortcode Code Block Styling */
+.sk-wrap pre {
+    /* Make the code block stand out */
+    background-color: #f7f7f7;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    margin: 10px 0 20px 0;
+    font-family: monospace;
+    font-size: 14px;
+    border-radius: 4px;
+    overflow-x: auto; /* Handle long shortcodes */
+    white-space: pre-sk-wrap; /* sk-wrap long lines */
+}
+
+.sk-wrap code {
+    /* Inline code styling */
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    font-weight: bold;
+    color: #007cba; /* WordPress primary color */
+}
+
+.sk-wrap p {
+    /* Adjust spacing */
+    margin-bottom: 10px;
+}
+
+
+/* simple styles for demo */
+#wpba-add-biometric{margin-top:8px;}
+
+ul.user-data {
+    max-width: 90% !important;
+    text-sk-wrap: auto;
+    padding: 5px;
+}
+
+ul.user-data li {line-break: anywhere;display: grid;width: 90%;text-align: left;}
+
+ul.user-data a {
+    color: #fff !important;
+    width: 200px;
+    background-color: red !important;
+    text-align: center;
+    margin: 11px 0px !important;
+}
+
+/* --- Toggle Switch Styling --- */
+.wpba-switch {
+  position: relative;
+  display: inline-block;
+  width:55px; /* Switch width */
+  height:26px; /* Switch height */
+  margin-right: 1px;
+}
+
+/* Hide default checkbox */
+.wpba-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider/toggle bar */
+.wpba-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+/* The circle knob */
+.wpba-slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 26px;
+  left: 2px;
+  bottom: 1px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+/* Color when checked (enabled) */
+input:checked + .wpba-slider {
+  background-color: #4CAF50; /* Green */
+}
+
+/* Move knob to the right when checked */
+input:checked + .wpba-slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded corners */
+.wpba-slider.round {
+  border-radius:30px;
+}
+
+.wpba-slider.round:before {
+  border-radius: 50%;
+}
+
+button#wpba-login-button img {
+    width: 53px !important;
+    padding: 0px;
+}
+#loginform button#wpba-login-button {
+    border: solid 1px #000;
+    padding: 6px;
+    background-image: url('https://cdn-icons-png.flaticon.com/512/16823/16823177.png') !important;
+    height: 64px;
+    width: 64px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #0000;
+}
+
+#loginform button#wpba-login-button {
+    position: relative;
+    left: -44%;
+    top: 15px;
+    margin-top: 20px;
+}
