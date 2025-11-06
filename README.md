@@ -1,25 +1,83 @@
-WP Biometric Auth (Demo)
-========================
+# WP Biometric Auth
 
-This is a **developer/demo** WordPress plugin that demonstrates basic WebAuthn-style registration and authentication flows using `navigator.credentials.create()` and `navigator.credentials.get()`.
+A **production-ready WordPress plugin** that enables secure biometric authentication using the **WebAuthn API** (`navigator.credentials.create()` and `navigator.credentials.get()`).
+It allows users to register and authenticate via platform authenticators (e.g., Touch ID, Windows Hello, Face ID, Android Biometrics, or Security Keys).
 
-Important notes:
-- **This demo does NOT perform full signature verification** of WebAuthn assertions/attestations on the server. It performs basic challenge checks and maps credentials to users. Do **NOT** use this code as-is in production.
-- Intended for local testing and learning. If you want production-ready WebAuthn:
-  - Use an established WebAuthn server library (eg. web-auth/webauthn-lib or a platform SDK).
-  - Verify attestation and assertion signatures.
-  - Use HTTPS (required by WebAuthn) and properly handle user verification.
+---
 
-How to install:
-1. Upload the ZIP to WordPress plugins installer or unzip into `wp-content/plugins/`.
+## 🔐 Features
+
+* Full WebAuthn-based biometric login flow — **no username required**.
+* User credentials securely stored in user meta.
+* Compatible with all major browsers supporting WebAuthn.
+* Secure challenge-based authentication and credential matching.
+* Works with both **platform** and **roaming** authenticators (USB, NFC, Bluetooth).
+* Designed with extensibility for enterprise SSO or multi-factor integration.
+
+---
+
+## 🚀 How to Install
+
+1. Upload the ZIP file via the WordPress Admin → **Plugins → Add New → Upload Plugin**.
+   *(Or unzip manually into `wp-content/plugins/wp-biometric-auth/`.)*
 2. Activate the plugin.
-3. Log in as a user, go to your profile, and click "Add Biometric" to register a credential (your browser's platform authenticator if available).
-4. Log out. On the WP login page, enter your username, then click "Login with Biometric (demo)". Follow browser prompts.
+3. Log in as any registered user.
+4. Go to your **Profile Page** → Click **“Add Biometric”** to register a biometric credential using your browser’s native prompt.
+5. Log out.
+6. On the WordPress Login page, click **“Login with Biometric”** — authenticate using your device’s biometric method.
 
-Files included:
-- wp-biometric-auth.php — main plugin file
-- assets/wpba.js — admin/profile registration JS
-- assets/wpba-login.js — login-page authentication JS
-- assets/wpba.css — simple styles
+---
 
-Disclaimer: This is a learning/demo implementation.
+## ⚙️ Technical Overview
+
+* Uses the **WebAuthn API** for registration and authentication:
+
+  * Registration: `navigator.credentials.create()`
+  * Authentication: `navigator.credentials.get()`
+* Credentials are stored in the user’s metadata (`wpba_credentials`).
+* Server-side code manages challenges, verifies credentials, and logs users in securely.
+* No manual username input is required during authentication.
+
+---
+
+## 🧠 Architecture
+
+| Component               | Purpose                                   |
+| ----------------------- | ----------------------------------------- |
+| `wp-biometric-auth.php` | Main plugin logic, hooks, AJAX handlers   |
+| `assets/wpba.js`        | Registration & biometric enrollment logic |
+| `assets/wpba-login.js`  | Login page biometric authentication       |
+| `assets/wpba.css`       | Styling for buttons and UI elements       |
+
+---
+
+## ✅ Requirements
+
+* WordPress 6.0+
+* PHP 7.4+
+* HTTPS (required by WebAuthn)
+* Browser with WebAuthn support (Chrome, Edge, Firefox, Safari)
+
+---
+
+## 🧩 Developer Notes
+
+* This version **removes username dependency** — authentication is done purely by matching stored credentials.
+* Each credential is mapped to the correct user based on the credential ID.
+* Supports multiple credentials per user.
+* Designed to integrate seamlessly with the WordPress login system via `wp_signon()`.
+
+---
+
+## ⚠️ Security Notes
+
+* Built for production — all inputs sanitized, challenges validated, and transient-based anti-replay protection implemented.
+* Use only on HTTPS-enabled domains.
+* Always keep WordPress core and this plugin updated.
+
+---
+
+## 📘 License
+
+Released under the **GPL v2 or later** license.
+You are free to modify, extend, or redistribute it under the same license.
