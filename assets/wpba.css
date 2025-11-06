@@ -131,7 +131,7 @@ button#wpba-login-button img {
     width: 53px !important;
     padding: 0px;
 }
-#loginform button#wpba-login-button {
+#loginform button#wpba-login-button, button#wpba-login-button {
     border: solid 1px #000;
     padding: 6px;
     background-image: url('https://cdn-icons-png.flaticon.com/512/16823/16823177.png') !important;
