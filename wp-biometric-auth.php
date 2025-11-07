@@ -1,9 +1,9 @@
 <?php
 /*
 Plugin Name: WP Biometric Auth
-Description:WP Biometric Auth plugin to register biometric credentials (WebAuthn) and login using navigator.credentials.
-Version: 0.1
-Author: Shyam
+Description:WP Biometric Auth plugin to register biometric credentials (WebAuthn) and login using navigator.credentials. login with finger print without password first time when create user after that set finger print. And every time just login with finger print. 
+Version: 1.0.3
+Author: Shyam Sahani
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -23,6 +23,10 @@ class WP_Biometric_Auth_SK {
         add_action('wp_ajax_nopriv_wpba_auth_options', [$this, 'ajax_auth_options']);
         add_action('wp_ajax_nopriv_wpba_auth_complete', [$this, 'ajax_auth_complete']);
         add_action('rest_api_init', [$this, 'register_rest_routes']);
+		
+		add_filter('registration_errors',[$this,'custom_register_password_validation'], 10, 3);
+		add_action('user_register',[$this,'custom_register_save_password']);
+		add_action('register_form', [$this,'custom_register_password_fields']);
 		
 		add_action('init',[$this,'wpba_handle_credential_deletion_get']);
 		
@@ -377,6 +381,45 @@ function wpba_handle_credential_deletion_get() {
             'callback' => function(){ return rest_ensure_response(['user'=>is_user_logged_in()? wp_get_current_user()->user_login : null]); }
         ]);
     }
+	
+
+// Add password fields to the default WP registration form
+function custom_register_password_fields() {
+    ?>
+    <p>
+        <label for="password"><?php _e('Password', 'textdomain'); ?><br />
+        <input type="password" name="password" id="password" class="input" value="" size="25" /></label>
+    </p>
+    <p>
+        <label for="confirm_password"><?php _e('Confirm Password', 'textdomain'); ?><br />
+        <input type="password" name="confirm_password" id="confirm_password" class="input" value="" size="25" /></label>
+    </p>
+    <?php
+}
+
+
+// Validate passwords before registration
+function custom_register_password_validation($errors, $sanitized_user_login, $user_email) {
+    if (empty($_POST['password']) || empty($_POST['confirm_password'])) {
+        $errors->add('password_error', __('<strong>ERROR</strong>: Please enter and confirm your password.'));
+    } elseif ($_POST['password'] !== $_POST['confirm_password']) {
+        $errors->add('password_mismatch', __('<strong>ERROR</strong>: Passwords do not match.'));
+    } elseif (strlen($_POST['password']) < 6) {
+        $errors->add('password_length', __('<strong>ERROR</strong>: Password must be at least 6 characters.'));
+    }
+    return $errors;
+}
+
+
+// Save the custom password instead of emailing one
+function custom_register_save_password($user_id) {
+    if (!empty($_POST['password'])) {
+        wp_set_password($_POST['password'], $user_id);
+    }
+}
+
+
+	
 }
 
 new WP_Biometric_Auth_SK();
